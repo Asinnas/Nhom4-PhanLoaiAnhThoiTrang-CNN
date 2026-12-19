@@ -43,10 +43,12 @@ Chia dữ liệu: 54.000 ảnh train, 6.000 ảnh validation (tách từ tập t
 | CNN + BatchNorm + Dropout | 459K | 93,32% | **93,42%** |
 | CNN + BatchNorm + Dropout + Augmentation | 459K | 90,92% | 90,27% |
 
+Mô hình được chọn theo validation là **CNN + BatchNorm** (test 92,90%), dùng cho phân tích lỗi và app demo. Mô hình có test acc cao nhất là CNN + BatchNorm + Dropout (93,42%).
+
 Tóm tắt:
 - CNN tốt hơn MLP khoảng 3–4 điểm % dù có ít tham số hơn.
 - BatchNorm giúp hội tụ nhanh hơn. Dropout giảm overfitting rõ nhất (khoảng cách train − val giảm từ 6,3% xuống 1,2%).
-- Augmentation cần huấn luyện lâu hơn 10 epoch mới phát huy tác dụng (mô hình còn underfit).
+- Augmentation chưa phát huy tác dụng sau 10 epoch (mô hình còn underfit); cần huấn luyện lâu hơn và thí nghiệm đối chứng không dùng dropout để xác định nguyên nhân.
 - Lớp khó nhất là *Áo sơ mi* (recall ~77%), hay bị nhầm với áo thun, áo len, áo khoác.
 
 ## Cách chạy
