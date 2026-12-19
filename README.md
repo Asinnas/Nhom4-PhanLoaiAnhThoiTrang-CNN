@@ -58,6 +58,23 @@ jupyter notebook Nhom4_PhanLoaiAnhThoiTrang_CNN.ipynb
 
 Chạy toàn bộ notebook mất khoảng 30 phút trên CPU 8 luồng (vài phút nếu có GPU). Đặt `QUICK = True` ở ô cấu hình đầu tiên để chạy thử nhanh với 2 epoch.
 
+## App demo
+
+```bash
+python demo_app.py
+```
+
+App web (Gradio) mở tại http://127.0.0.1:7860, dùng trọng số đã huấn luyện sẵn trong `models/best_fashion_cnn.pt`, không cần chạy notebook trước. App có 2 tab:
+
+- **Ảnh trong tập test:** lấy ngẫu nhiên một ảnh (có thể chọn chỉ lấy ảnh mô hình đoán sai), so nhãn thật với dự đoán.
+- **Tải ảnh của bạn:** tải ảnh một món đồ chụp trên nền trơn. App chuyển ảnh về ảnh xám 28×28 nền đen rồi phân loại. Thư mục `demo_examples/` có sẵn 10 ảnh mẫu.
+
+## Tài liệu nộp
+
+- `BaoCao_BTL_Nhom4_PhanLoaiAnhThoiTrang_CNN.docx` / `.pdf`: báo cáo bài tập lớn
+- `Slide_Nhom4_PhanLoaiAnhThoiTrang_CNN.pptx`: slide thuyết trình (có lời thoại trong phần Notes)
+- `KichBan_Video_Nhom4.md`: kịch bản video và phân công
+
 ## Tài liệu tham khảo
 
 - PyTorch, [Training a Classifier (CIFAR-10 tutorial)](https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html)
