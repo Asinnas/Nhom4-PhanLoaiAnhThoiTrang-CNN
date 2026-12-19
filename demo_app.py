@@ -153,7 +153,7 @@ with gr.Blocks(title="Phân loại ảnh thời trang – Nhóm 4") as demo:
         with gr.Row():
             with gr.Column(scale=1):
                 img_in = gr.Image(type="pil", label="Ảnh tải lên", height=300)
-                ex = sorted(EXAMPLES.glob("*.png")) if EXAMPLES.exists() else []
+                ex = sorted(EXAMPLES.glob("*.jpg")) if EXAMPLES.exists() else []
                 if ex:
                     gr.Examples([[str(p)] for p in ex], inputs=img_in, label="Ảnh mẫu")
             with gr.Column(scale=1):

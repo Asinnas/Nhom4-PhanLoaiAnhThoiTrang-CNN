@@ -69,7 +69,7 @@ python demo_app.py
 App web (Gradio) mở tại http://127.0.0.1:7860, dùng trọng số đã huấn luyện sẵn trong `models/best_fashion_cnn.pt`, không cần chạy notebook trước. App có 2 tab:
 
 - **Ảnh trong tập test:** lấy ngẫu nhiên một ảnh (có thể chọn chỉ lấy ảnh mô hình đoán sai), so nhãn thật với dự đoán.
-- **Tải ảnh của bạn:** tải ảnh một món đồ chụp trên nền trơn. App chuyển ảnh về ảnh xám 28×28 nền đen rồi phân loại. Thư mục `demo_examples/` có sẵn 10 ảnh mẫu.
+- **Tải ảnh của bạn:** tải ảnh một món đồ chụp trên nền trơn. App chuyển ảnh về ảnh xám 28×28 nền đen rồi phân loại. Thư mục `demo_examples/` có sẵn 10 ảnh mẫu là ảnh chụp hiện vật thời trang thật (mỗi lớp một ảnh), lấy từ Wikimedia Commons; nguồn và giấy phép ghi trong `demo_examples/NGUON_ANH.md`.
 
 ## Tài liệu nộp
 
