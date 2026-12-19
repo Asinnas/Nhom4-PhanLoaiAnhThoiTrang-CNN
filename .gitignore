@@ -1,5 +1,7 @@
 data/
-models/
+models/*
+!models/best_fashion_cnn.pt
 .ipynb_checkpoints/
 __pycache__/
 *.xlsx
+~$*
