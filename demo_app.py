@@ -149,7 +149,10 @@ with gr.Blocks(title="Phân loại ảnh thời trang – Nhóm 4") as demo:
         btn.click(random_test, only_wrong, [img_t, lab_t, md_t])
     with gr.Tab("Tải ảnh của bạn"):
         gr.Markdown("Tải ảnh một món đồ (nên chụp **một món, nền trơn**). Ảnh được chuyển "
-                    "thành ảnh xám 28×28, nền đen giống dữ liệu huấn luyện trước khi đưa vào mô hình.")
+                    "thành ảnh xám 28×28, nền đen giống dữ liệu huấn luyện trước khi đưa vào mô hình.\n\n"
+                    "⚠️ **Lưu ý:** mô hình chỉ học từ ảnh Fashion-MNIST nên dễ đoán sai với ảnh chụp **cả đôi giày**, "
+                    "ảnh **có người mặc**, đồ mặc trên ma-nơ-canh, chụp nghiêng hoặc nền phức tạp. "
+                    "Với giày dép, hãy chụp **một chiếc nhìn ngang**.")
         with gr.Row():
             with gr.Column(scale=1):
                 img_in = gr.Image(type="pil", label="Ảnh tải lên", height=300)
