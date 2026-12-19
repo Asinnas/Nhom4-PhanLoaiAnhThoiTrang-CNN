@@ -75,10 +75,11 @@ Tích chập dùng chung bộ lọc trên toàn ảnh, nên học được các 
 **Slide 9, rồi chuyển sang quay màn hình app:** Sau đây là phần demo. Nhóm xây dựng một ứng dụng web bằng Gradio, dùng mô hình CNN + BN đã chọn ở trên.
 1. Tab **"Ảnh trong tập test"**: bấm *Lấy ảnh ngẫu nhiên* 2–3 lần, đọc nhãn thật, dự đoán và kết quả ĐÚNG/SAI.
 2. Tick ô **"Chỉ lấy ảnh mô hình đoán sai"** rồi bấm 1–2 lần, chỉ ra rằng mô hình chủ yếu nhầm giữa các loại áo.
-3. Tab **"Tải ảnh của bạn"**: bấm một ảnh mẫu, ví dụ áo sơ mi. Ảnh được chuyển thành ảnh xám 28×28 nền đen giống dữ liệu huấn luyện, và mô hình nhận ra áo sơ mi với xác suất 99%.
+3. Tab **"Tải ảnh của bạn"**: bấm một ảnh mẫu, ví dụ áo sơ mi. Ảnh được chuyển thành ảnh xám 28×28 nền đen giống dữ liệu huấn luyện, và mô hình nhận ra áo sơ mi với xác suất khoảng 97%.
 4. (Không bắt buộc) Tải lên một ảnh tự chụp: một món đồ, nền trơn sáng màu.
+5. Nói rõ hạn chế: ảnh mẫu là ảnh đã chọn lọc. Khi thử 70 ảnh đồ thật, mô hình chỉ đúng khoảng 19%; ảnh chụp cả đôi giày thường bị đoán là túi xách, vì Fashion-MNIST chỉ có ảnh một chiếc giày nhìn ngang.
 
-**Slide 10:** Tóm lại, nhóm đã tự xây dựng mô hình CNN đạt từ 92,90% đến 93,42% trên tập test, cao hơn MLP hơn 3 điểm phần trăm dù ít tham số hơn. Nhóm đã đo được tác dụng riêng của từng kỹ thuật, phân tích lỗi bằng confusion matrix và xây dựng ứng dụng demo. Hạn chế là thời gian huấn luyện còn ngắn. Hướng phát triển:
+**Slide 10:** Tóm lại, nhóm đã tự xây dựng mô hình CNN đạt từ 92,90% đến 93,42% trên tập test, cao hơn MLP hơn 3 điểm phần trăm dù ít tham số hơn. Nhóm đã đo được tác dụng riêng của từng kỹ thuật, phân tích lỗi bằng confusion matrix và xây dựng ứng dụng demo. Hạn chế là thời gian huấn luyện còn ngắn, và mô hình chưa dùng được cho ảnh chụp thực tế: trên 70 ảnh đồ thật chỉ đúng khoảng 19%. Hướng phát triển:
 - huấn luyện lâu hơn;
 - thử thêm augmentation;
 - dùng mạng sâu hơn như ResNet;
