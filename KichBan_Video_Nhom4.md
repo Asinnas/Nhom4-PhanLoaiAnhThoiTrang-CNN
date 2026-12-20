@@ -24,7 +24,7 @@
 - **Đầu vào** là một ảnh xám 28×28 điểm ảnh chụp một món đồ.
 - **Đầu ra** là một trong 10 loại sản phẩm, như áo thun, quần dài, giày thể thao, kèm xác suất của từng lớp.
 
-Theo yêu cầu đề tài, nhóm phải:
+Theo yêu cầu đề tài, nhóm đã:
 - tự xây dựng CNN từ đầu;
 - so sánh với mạng MLP;
 - dùng augmentation, dropout và batch normalization;
