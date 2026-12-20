@@ -2,53 +2,22 @@
 
 Chạy:  python demo_app.py   rồi mở http://127.0.0.1:7860
 """
-from pathlib import Path
 
 import gradio as gr
 import numpy as np
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
 from PIL import Image, ImageOps
 
-ROOT = Path(__file__).parent
-WEIGHTS = ROOT / "models" / "best_fashion_cnn.pt"
+from config import BEST_WEIGHTS, CLASSES_VI, DATA_DIR, ROOT
+from models import FashionCNN
+
 EXAMPLES = ROOT / "demo_examples"
-MEAN, STD = 0.2858, 0.3529          # thống kê của tập train (mục 2 trong notebook)
-CLASSES_VI = ["Áo thun", "Quần dài", "Áo len", "Váy", "Áo khoác",
-              "Dép sandal", "Áo sơ mi", "Giày thể thao", "Túi xách", "Bốt cổ ngắn"]
+MEAN, STD = 0.2858, 0.3529          # thống kê của tập train (in ra khi chạy data.py / train.py)
 
-
-# ----------------------------------------------------------- mô hình (giống notebook)
-def conv_bn_relu(c_in, c_out, use_bn):
-    layers = [nn.Conv2d(c_in, c_out, kernel_size=3, padding=1, bias=not use_bn)]
-    if use_bn:
-        layers.append(nn.BatchNorm2d(c_out))
-    layers.append(nn.ReLU(inplace=True))
-    return layers
-
-
-class FashionCNN(nn.Module):
-    def __init__(self, use_bn=True, dropout=0.0):
-        super().__init__()
-        self.features = nn.Sequential(
-            *conv_bn_relu(1, 32, use_bn),
-            nn.MaxPool2d(2), nn.Dropout(dropout / 2),
-            *conv_bn_relu(32, 64, use_bn), *conv_bn_relu(64, 64, use_bn),
-            nn.MaxPool2d(2), nn.Dropout(dropout / 2),
-        )
-        head = [nn.Flatten(), nn.Linear(64 * 7 * 7, 128, bias=not use_bn)]
-        if use_bn:
-            head.append(nn.BatchNorm1d(128))
-        head += [nn.ReLU(inplace=True), nn.Dropout(dropout), nn.Linear(128, 10)]
-        self.classifier = nn.Sequential(*head)
-
-    def forward(self, x):
-        return self.classifier(self.features(x))
-
-
+# Mô hình được chọn theo validation trong train.py là CNN + BN (không dropout)
 model = FashionCNN(use_bn=True)
-model.load_state_dict(torch.load(WEIGHTS, map_location="cpu"))
+model.load_state_dict(torch.load(BEST_WEIGHTS, map_location="cpu"))
 model.eval()
 
 
@@ -107,7 +76,7 @@ _test = {}
 def load_test():
     if not _test:
         from torchvision import datasets
-        ds = datasets.FashionMNIST(ROOT / "data", train=False, download=True)
+        ds = datasets.FashionMNIST(DATA_DIR, train=False, download=True)
         _test["x"] = ds.data.numpy().astype(np.float32) / 255.0
         _test["y"] = ds.targets.numpy()
     return _test["x"], _test["y"]

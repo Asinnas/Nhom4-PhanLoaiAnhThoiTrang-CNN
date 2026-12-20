@@ -1,0 +1,5 @@
+Train: (54000, 1, 28, 28) | Val: (6000, 1, 28, 28) | Test: (10000, 1, 28, 28)
+Mean = 0.2858, Std = 0.3529
+  -> đã lưu outputs\1_phan_bo_lop.png
+  -> đã lưu outputs\2_anh_mau.png
+  -> đã lưu outputs\3_augmentation.png

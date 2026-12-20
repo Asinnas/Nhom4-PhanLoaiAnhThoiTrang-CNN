@@ -1,0 +1,49 @@
+Mô hình được chọn theo validation: CNN + BN | test acc = 0.9290
+
+               precision    recall  f1-score   support
+
+      Áo thun     0.8586    0.9050    0.8812      1000
+     Quần dài     0.9959    0.9810    0.9884      1000
+       Áo len     0.8852    0.9020    0.8935      1000
+          Váy     0.9137    0.9320    0.9228      1000
+     Áo khoác     0.8896    0.8940    0.8918      1000
+   Dép sandal     0.9889    0.9780    0.9834      1000
+     Áo sơ mi     0.8326    0.7660    0.7979      1000
+Giày thể thao     0.9560    0.9780    0.9669      1000
+     Túi xách     0.9930    0.9880    0.9905      1000
+  Bốt cổ ngắn     0.9758    0.9660    0.9709      1000
+
+     accuracy                         0.9290     10000
+    macro avg     0.9289    0.9290    0.9287     10000
+ weighted avg     0.9289    0.9290    0.9287     10000
+
+  -> đã lưu outputs\6_confusion_matrix.png
+
+Các cặp lớp bị nhầm nhiều nhất:
+ Số ảnh nhầm    Lớp thật    Bị đoán là
+         103    Áo sơ mi       Áo thun
+          59     Áo thun      Áo sơ mi
+          58    Áo sơ mi      Áo khoác
+          46    Áo khoác        Áo len
+          41    Áo sơ mi        Áo len
+          39      Áo len      Áo sơ mi
+          34    Áo khoác      Áo sơ mi
+          29 Bốt cổ ngắn Giày thể thao
+
+Độ chính xác theo lớp (từ thấp đến cao):
+Áo sơ mi         76.6
+Áo khoác         89.4
+Áo len           90.2
+Áo thun          90.5
+Váy              93.2
+Bốt cổ ngắn      96.6
+Giày thể thao    97.8
+Dép sandal       97.8
+Quần dài         98.1
+Túi xách         98.8
+  -> đã lưu outputs\7_anh_doan_sai.png
+  -> đã lưu outputs\8_feature_map.png
+
+KẾT LUẬN
+- MLP đạt 89.54%; mô hình chọn theo validation (CNN + BN) đạt 92.90% trên tập test, tức giảm 32% số lỗi so với MLP.
+- Lớp khó nhất: Áo sơ mi (76.6%); cặp nhầm nhiều nhất: Áo sơ mi → Áo thun (103 ảnh).

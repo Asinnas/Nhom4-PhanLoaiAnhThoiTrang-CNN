@@ -1,0 +1,81 @@
+PyTorch 2.15.0+cpu | thiết bị: cpu | số luồng CPU: 8 | 10 epoch
+Train: (54000, 1, 28, 28) | Val: (6000, 1, 28, 28) | Test: (10000, 1, 28, 28)
+Mean = 0.2858, Std = 0.3529
+
+[MLP] epoch  1/10 | train loss 0.5058 acc 0.8156 | val loss 0.4047 acc 0.8527 | 4s
+[MLP] epoch  2/10 | train loss 0.3724 acc 0.8642 | val loss 0.3532 acc 0.8672 | 8s
+[MLP] epoch  3/10 | train loss 0.3345 acc 0.8771 | val loss 0.3316 acc 0.8800 | 11s
+[MLP] epoch  4/10 | train loss 0.3052 acc 0.8869 | val loss 0.3301 acc 0.8775 | 15s
+[MLP] epoch  5/10 | train loss 0.2792 acc 0.8957 | val loss 0.3191 acc 0.8842 | 18s
+[MLP] epoch  6/10 | train loss 0.2582 acc 0.9033 | val loss 0.3000 acc 0.8880 | 22s
+[MLP] epoch  7/10 | train loss 0.2367 acc 0.9118 | val loss 0.3006 acc 0.8937 | 26s
+[MLP] epoch  8/10 | train loss 0.2186 acc 0.9178 | val loss 0.2887 acc 0.8945 | 29s
+[MLP] epoch  9/10 | train loss 0.2037 acc 0.9236 | val loss 0.2855 acc 0.8952 | 33s
+[MLP] epoch 10/10 | train loss 0.1957 acc 0.9263 | val loss 0.2838 acc 0.8960 | 37s
+
+[CNN cơ bản] epoch  1/10 | train loss 0.4770 acc 0.8291 | val loss 0.3346 acc 0.8737 | 30s
+[CNN cơ bản] epoch  2/10 | train loss 0.2822 acc 0.8974 | val loss 0.2908 acc 0.8942 | 62s
+[CNN cơ bản] epoch  3/10 | train loss 0.2355 acc 0.9143 | val loss 0.2392 acc 0.9118 | 92s
+[CNN cơ bản] epoch  4/10 | train loss 0.2012 acc 0.9264 | val loss 0.2313 acc 0.9193 | 124s
+[CNN cơ bản] epoch  5/10 | train loss 0.1730 acc 0.9369 | val loss 0.2255 acc 0.9185 | 157s
+[CNN cơ bản] epoch  6/10 | train loss 0.1501 acc 0.9460 | val loss 0.2158 acc 0.9233 | 192s
+[CNN cơ bản] epoch  7/10 | train loss 0.1246 acc 0.9546 | val loss 0.2374 acc 0.9192 | 224s
+[CNN cơ bản] epoch  8/10 | train loss 0.1062 acc 0.9624 | val loss 0.2155 acc 0.9270 | 258s
+[CNN cơ bản] epoch  9/10 | train loss 0.0910 acc 0.9687 | val loss 0.2226 acc 0.9272 | 291s
+[CNN cơ bản] epoch 10/10 | train loss 0.0829 acc 0.9722 | val loss 0.2248 acc 0.9277 | 323s
+
+[CNN + BN] epoch  1/10 | train loss 0.3459 acc 0.8824 | val loss 0.2627 acc 0.9043 | 37s
+[CNN + BN] epoch  2/10 | train loss 0.2102 acc 0.9234 | val loss 0.2513 acc 0.9028 | 73s
+[CNN + BN] epoch  3/10 | train loss 0.1645 acc 0.9407 | val loss 0.2220 acc 0.9190 | 118s
+[CNN + BN] epoch  4/10 | train loss 0.1266 acc 0.9552 | val loss 0.2134 acc 0.9263 | 166s
+[CNN + BN] epoch  5/10 | train loss 0.0914 acc 0.9678 | val loss 0.2269 acc 0.9238 | 202s
+[CNN + BN] epoch  6/10 | train loss 0.0616 acc 0.9796 | val loss 0.2140 acc 0.9318 | 238s
+[CNN + BN] epoch  7/10 | train loss 0.0360 acc 0.9903 | val loss 0.2237 acc 0.9323 | 275s
+[CNN + BN] epoch  8/10 | train loss 0.0194 acc 0.9961 | val loss 0.2290 acc 0.9380 | 314s
+[CNN + BN] epoch  9/10 | train loss 0.0118 acc 0.9989 | val loss 0.2326 acc 0.9348 | 360s
+[CNN + BN] epoch 10/10 | train loss 0.0091 acc 0.9996 | val loss 0.2291 acc 0.9363 | 395s
+
+[CNN + BN + Dropout] epoch  1/10 | train loss 0.4451 acc 0.8491 | val loss 0.2761 acc 0.9012 | 53s
+[CNN + BN + Dropout] epoch  2/10 | train loss 0.2925 acc 0.8954 | val loss 0.2438 acc 0.9117 | 113s
+[CNN + BN + Dropout] epoch  3/10 | train loss 0.2542 acc 0.9084 | val loss 0.2165 acc 0.9222 | 165s
+[CNN + BN + Dropout] epoch  4/10 | train loss 0.2305 acc 0.9160 | val loss 0.2084 acc 0.9238 | 220s
+[CNN + BN + Dropout] epoch  5/10 | train loss 0.2122 acc 0.9239 | val loss 0.2031 acc 0.9245 | 271s
+[CNN + BN + Dropout] epoch  6/10 | train loss 0.1943 acc 0.9296 | val loss 0.1972 acc 0.9270 | 326s
+[CNN + BN + Dropout] epoch  7/10 | train loss 0.1791 acc 0.9355 | val loss 0.1923 acc 0.9263 | 381s
+[CNN + BN + Dropout] epoch  8/10 | train loss 0.1667 acc 0.9394 | val loss 0.1844 acc 0.9318 | 434s
+[CNN + BN + Dropout] epoch  9/10 | train loss 0.1603 acc 0.9415 | val loss 0.1823 acc 0.9325 | 487s
+[CNN + BN + Dropout] epoch 10/10 | train loss 0.1526 acc 0.9451 | val loss 0.1797 acc 0.9332 | 541s
+
+[CNN + BN + Dropout + Aug] epoch  1/10 | train loss 0.6625 acc 0.7674 | val loss 0.3955 acc 0.8550 | 50s
+[CNN + BN + Dropout + Aug] epoch  2/10 | train loss 0.4570 acc 0.8322 | val loss 0.3205 acc 0.8810 | 99s
+[CNN + BN + Dropout + Aug] epoch  3/10 | train loss 0.4120 acc 0.8497 | val loss 0.3089 acc 0.8895 | 154s
+[CNN + BN + Dropout + Aug] epoch  4/10 | train loss 0.3827 acc 0.8595 | val loss 0.2856 acc 0.8935 | 208s
+[CNN + BN + Dropout + Aug] epoch  5/10 | train loss 0.3539 acc 0.8721 | val loss 0.2789 acc 0.8963 | 260s
+[CNN + BN + Dropout + Aug] epoch  6/10 | train loss 0.3379 acc 0.8778 | val loss 0.2601 acc 0.9012 | 313s
+[CNN + BN + Dropout + Aug] epoch  7/10 | train loss 0.3249 acc 0.8808 | val loss 0.2504 acc 0.9048 | 363s
+[CNN + BN + Dropout + Aug] epoch  8/10 | train loss 0.3120 acc 0.8861 | val loss 0.2517 acc 0.9037 | 413s
+[CNN + BN + Dropout + Aug] epoch  9/10 | train loss 0.3053 acc 0.8888 | val loss 0.2441 acc 0.9092 | 462s
+[CNN + BN + Dropout + Aug] epoch 10/10 | train loss 0.3000 acc 0.8913 | val loss 0.2457 acc 0.9085 | 517s
+
+BẢNG TỔNG HỢP (đánh giá trên tập test)
+                           Số tham số  Train acc (epoch cuối)  Best val acc  Test acc  Khoảng cách train − val  Thời gian (s)
+Mô hình                                                                                                                     
+MLP                           535818                  0.9263        0.8960    0.8954                   0.0303             37
+CNN cơ bản                    458570                  0.9722        0.9277    0.9273                   0.0446            323
+CNN + BN                      458858                  0.9996        0.9380    0.9290                   0.0633            395
+CNN + BN + Dropout            458858                  0.9451        0.9332    0.9342                   0.0119            541
+CNN + BN + Dropout + Aug      458858                  0.8913        0.9092    0.9027                  -0.0172            517 
+
+TÁC DỤNG RIÊNG CỦA TỪNG KỸ THUẬT
+CNN so với MLP (tích chập thay cho fully-connected)    : test acc +3.19 điểm % | overfitting gap 3.03 → 4.46
+Thêm Batch Normalization                               : test acc +0.17 điểm % | overfitting gap 4.46 → 6.33
+Thêm Dropout                                           : test acc +0.52 điểm % | overfitting gap 6.33 → 1.19
+Thêm Data Augmentation                                 : test acc -3.15 điểm % | overfitting gap 1.19 → -1.72
+
+  -> đã lưu outputs\4_duong_cong_hoc.png
+  -> đã lưu outputs\5_test_accuracy.png
+
+Mô hình tốt nhất theo validation: CNN + BN | test acc = 0.9290
+Đã lưu trọng số vào models\best_fashion_cnn.pt
+Đã lưu kết quả vào outputs\ket_qua.pt
+Bước tiếp theo: python evaluate.py

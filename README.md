@@ -10,24 +10,31 @@ Project học phần **Trí tuệ nhân tạo (IT6094)**, Trường CNTT&TT, Đ�
 | Nguyễn Đức Huy | 2024609406 |
 | Bùi Ngọc Phát | 2024609170 |
 
-## Nội dung
+## Cấu trúc mã nguồn
 
-Toàn bộ code, biểu đồ và nhận xét nằm trong notebook [`Nhom4_PhanLoaiAnhThoiTrang_CNN.ipynb`](Nhom4_PhanLoaiAnhThoiTrang_CNN.ipynb). Notebook đã chạy sẵn, mở trên GitHub là xem được kết quả.
-
-Yêu cầu của đề tài và phần tương ứng trong notebook:
-
-| Yêu cầu | Mục |
+| File | Nội dung |
 |---|---|
-| Xây dựng CNN từ đầu | 5 |
-| So sánh với MLP | 6, 7 |
-| Augmentation, dropout, batch normalization | 3, 5, 7.3 |
-| Phân tích confusion matrix | 8 |
+| `config.py` | Cấu hình chung: seed, số epoch, batch size, learning rate, đường dẫn, tên 10 lớp |
+| `data.py` | Nạp Fashion-MNIST, chia train/validation/test, data augmentation, nạp batch |
+| `models.py` | Kiến trúc MLP và FashionCNN, danh sách 5 mô hình thí nghiệm |
+| `train.py` | Huấn luyện 5 mô hình, bảng so sánh, đường cong học, lưu mô hình tốt nhất |
+| `evaluate.py` | Báo cáo từng lớp, confusion matrix, ảnh đoán sai, feature map |
+| `demo_app.py` | Ứng dụng demo trên trình duyệt (Gradio) |
 
-Ngoài ra còn có phần trực quan hoá feature map (mục 9).
+Yêu cầu của đề tài và phần code tương ứng:
+
+| Yêu cầu | File |
+|---|---|
+| Xây dựng CNN từ đầu | `models.py` |
+| So sánh với MLP | `models.py`, `train.py` |
+| Augmentation, dropout, batch normalization | `data.py`, `models.py`, `train.py` |
+| Phân tích confusion matrix | `evaluate.py` |
+
+Biểu đồ, bảng kết quả và log của lần chạy chính thức nằm trong thư mục `outputs/`.
 
 ## Dữ liệu
 
-[Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) (Zalando Research): 70.000 ảnh xám 28×28, 10 lớp. Notebook tự tải dữ liệu (~30 MB) qua `torchvision` vào thư mục `data/` ở lần chạy đầu.
+[Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) (Zalando Research): 70.000 ảnh xám 28×28, 10 lớp. Code tự tải dữ liệu (~30 MB) qua `torchvision` vào thư mục `data/` ở lần chạy đầu.
 
 Chia dữ liệu: 54.000 ảnh train, 6.000 ảnh validation (tách từ tập train), 10.000 ảnh test.
 
@@ -55,10 +62,13 @@ Tóm tắt:
 
 ```bash
 pip install -r requirements.txt
-jupyter notebook Nhom4_PhanLoaiAnhThoiTrang_CNN.ipynb
+python data.py        # thống kê dữ liệu, vẽ ảnh mẫu và ảnh augmentation
+python models.py      # in kiến trúc và số tham số
+python train.py       # huấn luyện 5 mô hình, lưu models/best_fashion_cnn.pt
+python evaluate.py    # confusion matrix, ảnh đoán sai, feature map
 ```
 
-Chạy toàn bộ notebook mất khoảng 30 phút trên CPU 8 luồng (vài phút nếu có GPU). Đặt `QUICK = True` ở ô cấu hình đầu tiên để chạy thử nhanh với 2 epoch.
+`train.py` mất khoảng 30 phút trên CPU 8 luồng (vài phút nếu có GPU). Dùng `python train.py --quick` để chạy thử nhanh với 2 epoch (lưu ý: lệnh này ghi đè `models/best_fashion_cnn.pt` bằng mô hình 2 epoch). Biểu đồ được lưu thành file PNG trong `outputs/`.
 
 ## App demo
 
@@ -66,7 +76,7 @@ Chạy toàn bộ notebook mất khoảng 30 phút trên CPU 8 luồng (vài ph�
 python demo_app.py
 ```
 
-App web (Gradio) mở tại http://127.0.0.1:7860, dùng trọng số đã huấn luyện sẵn trong `models/best_fashion_cnn.pt`, không cần chạy notebook trước. App có 2 tab:
+App web (Gradio) mở tại http://127.0.0.1:7860, dùng trọng số đã huấn luyện sẵn trong `models/best_fashion_cnn.pt`, không cần chạy `train.py` trước. App có 2 tab:
 
 - **Ảnh trong tập test:** lấy ngẫu nhiên một ảnh (có thể chọn chỉ lấy ảnh mô hình đoán sai), so nhãn thật với dự đoán.
 - **Tải ảnh của bạn:** tải ảnh một món đồ chụp trên nền trơn. App chuyển ảnh về ảnh xám 28×28 nền đen rồi phân loại. Thư mục `demo_examples/` có sẵn 10 ảnh mẫu là ảnh chụp hiện vật thời trang thật (mỗi lớp một ảnh), lấy từ Wikimedia Commons; nguồn và giấy phép ghi trong `demo_examples/NGUON_ANH.md`.

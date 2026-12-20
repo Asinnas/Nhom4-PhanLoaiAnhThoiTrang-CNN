@@ -86,7 +86,7 @@ Tích chập dùng chung bộ lọc trên toàn ảnh, nên học được các 
 - dùng Grad-CAM để giải thích mô hình;
 - mở rộng sang ảnh sản phẩm thật.
 
-**Slide 11:** Phần trình bày của nhóm 04 đến đây là hết. Mã nguồn và notebook đầy đủ có trên GitHub của nhóm. Cảm ơn cô và các bạn đã lắng nghe.
+**Slide 11:** Phần trình bày của nhóm 04 đến đây là hết. Mã nguồn Python đầy đủ có trên GitHub của nhóm. Cảm ơn cô và các bạn đã lắng nghe.
 
 ## Hướng dẫn quay
 
