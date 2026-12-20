@@ -83,12 +83,6 @@ App web (Gradio) mở tại http://127.0.0.1:7860, dùng trọng số đã huấ
 
 **Hạn chế:** mô hình chỉ học từ ảnh Fashion-MNIST (một món đồ, đặt thẳng, nền trơn; giày dép luôn là một chiếc nhìn ngang). Khi thử 70 ảnh chụp hiện vật thật trên Commons, mô hình chỉ đoán đúng 13 ảnh (khoảng 19%). Cả 20 ảnh chụp nguyên đôi giày, dép hoặc bốt đều sai, phần lớn bị đoán là túi xách. Quần áo mặc trên ma-nơ-canh, gấp lại hoặc chụp nghiêng cũng hay bị nhầm, và ảnh có người mặc hoặc nền phức tạp càng kém tin cậy. Vì vậy 10 ảnh mẫu là ảnh đã chọn lọc: quần áo trải phẳng hoặc đặt thẳng, ảnh giày dép được cắt lấy một chiếc.
 
-## Tài liệu nộp
-
-- `BaoCao_BTL_Nhom4_PhanLoaiAnhThoiTrang_CNN.docx` / `.pdf`: báo cáo bài tập lớn
-- `Slide_Nhom4_PhanLoaiAnhThoiTrang_CNN.pptx`: slide thuyết trình (có lời thoại trong phần Notes)
-- `KichBan_Video_Nhom4.md`: kịch bản video và phân công
-
 ## Tài liệu tham khảo
 
 - PyTorch, [Training a Classifier (CIFAR-10 tutorial)](https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html)

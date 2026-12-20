@@ -5,3 +5,11 @@ __pycache__/
 *.xlsx
 ~$*
 BTL/
+
+# Tài liệu nộp riêng (báo cáo, slide, kịch bản video), không đưa lên GitHub
+*.docx
+*.pdf
+*.pptx
+KichBan_Video_Nhom4.md
+*.rar
+.claude/
